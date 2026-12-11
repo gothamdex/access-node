@@ -1,0 +1,26 @@
+[package]
+name = "escape-cli"
+description = "Standalone escape tool: rebuild account proofs and exit to L1 without the team's infrastructure."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+gothamdex-engine.workspace = true
+gothamdex-types.workspace = true
+gothamdex-verifier.workspace = true
+alloy.workspace = true
+alloy-primitives.workspace = true
+alloy-sol-types.workspace = true
+anyhow.workspace = true
+borsh.workspace = true
+clap.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "time"] }
+
+[lints]
+workspace = true

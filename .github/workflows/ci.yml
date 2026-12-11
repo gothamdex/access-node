@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  rust:
+    name: fmt, clippy, test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: access-node
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: access-node
+      # The shared crates (types, engine, verifier, wire) are path dependencies
+      # on a validator-node checkout next to this repository.
+      - uses: actions/checkout@v4
+        with:
+          repository: gothamdex/validator-node
+          path: validator-node
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: access-node
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked
+      # The gateway build: no history, no code that speaks to ClickHouse.
+      - run: cargo clippy -p access-node --no-default-features --all-targets --locked
+      - run: cargo test --workspace --locked
+      - run: cargo build --workspace --release --locked

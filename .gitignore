@@ -1,0 +1,10 @@
+/target
+**/*.rs.bk
+
+# Never commit secrets or key material
+.env
+.env.*
+*.pem
+*.key
+keystore/
+secret*.txt

@@ -1,0 +1,32 @@
+[package]
+name = "access-node"
+description = "Access node binary: gateway, market data, proofs and history."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+default = ["history"]
+# The full node: the API and history in ClickHouse. Built without it, the
+# binary is a gateway and holds no code that speaks to ClickHouse.
+history = ["access-api/history"]
+
+[dependencies]
+access-api.workspace = true
+access-core = { workspace = true, features = ["replica"] }
+gothamdex-verifier.workspace = true
+alloy.workspace = true
+alloy-primitives.workspace = true
+anyhow.workspace = true
+axum.workspace = true
+clap.workspace = true
+ed25519-dalek = "2.2.0"
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "signal", "net"] }
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true
